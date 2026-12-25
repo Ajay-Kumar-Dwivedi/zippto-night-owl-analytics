@@ -18,3 +18,13 @@ __pycache__/
 
 # IDE settings
 .vscode/
+# Temporary and system files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Python test and coverage files
+.pytest_cache/
+.coverage
+htmlcov/
