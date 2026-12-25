@@ -216,7 +216,8 @@ Potential future improvements include:
 3. Review the SQL scripts.
 4. Open the Power BI PDF for a quick overview.
 5. Open the `.pbix` file in Power BI Desktop to interact with the dashboard.
-
+[View Complete Power BI Dashboard (PDF)](PowerBI/Zippto_Night_Owl_Analytics.pdf)
+[Download Interactive Power BI Dashboard (.pbix)](PowerBI/Zippto_Night_Owl_Analytics.pbix)
 ---
 
 ## Author
