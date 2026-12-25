@@ -1,0 +1,708 @@
+# ZIPTTO — NIGHT OWL ANALYTICS
+## End-to-End Business Analytics Project
+
+**Project Domain:** Business Analytics | E-commerce | Food Delivery Analytics
+
+**Project Focus:** Night Delivery Operations, Profitability Analysis and A/B Experiment Evaluation
+
+---
+
+# 1. Project Introduction
+
+Zippto Night Owl Analytics is an end-to-end business analytics project focused on evaluating the operational performance and financial profitability of late-night food delivery services.
+
+The project analyzes food delivery operations between midnight and 4:00 AM IST across four Indian cities: Bengaluru, Gurugram, Hyderabad and Mumbai.
+
+The business conducted a 16-week experiment in which delivery fees were waived for a randomly assigned group of customers. The remaining customers continued under the existing delivery-fee structure.
+
+The objective was to understand whether offering free delivery during late-night hours could increase customer activity, improve order frequency and generate sustainable business growth.
+
+The project uses Python, SQL, statistical analysis and Power BI to transform raw operational data into meaningful business insights and recommendations.
+
+# 2. Business Problem
+
+Late-night food delivery presents unique business challenges compared with regular daytime operations.
+
+During late-night hours:
+
+- Customer demand may be lower or inconsistent.
+- Rider availability and operating costs can affect profitability.
+- Stores may incur additional operating expenses.
+- Delivery incentives may increase order volume but reduce revenue.
+- Increased order volume does not necessarily translate into higher contribution margin.
+
+Zippto wanted to understand whether removing delivery fees during late-night hours would encourage customers to place more orders.
+
+However, increasing order volume alone was not sufficient to justify the experiment.
+
+The business needed answers to the following questions:
+
+1. How many orders are generated during night hours?
+2. Which cities generate the highest night-time demand?
+3. Are late-night deliveries operationally efficient?
+4. What is the contribution margin during night hours?
+5. Does free delivery increase customer ordering activity?
+6. Does the increase in orders compensate for the additional financial cost?
+7. Is the observed difference between the experiment groups statistically significant?
+
+The main business challenge was to evaluate the balance between customer growth, operational efficiency and financial profitability.
+
+# 3. Project Objectives
+
+The primary objectives of this project were:
+
+1. **Understand night-time demand:** Analyze order patterns between midnight and 4:00 AM.
+
+2. **Evaluate operational performance:** Measure delivery performance, on-time delivery percentage, refunds and rider costs.
+
+3. **Analyze profitability:** Calculate net revenue, rider costs, packaging costs, store costs and contribution margin.
+
+4. **Compare cities:** Identify differences in night-time order volume and profitability across the four cities.
+
+5. **Evaluate the experiment:** Compare customers receiving free delivery against the control group.
+
+6. **Measure customer activity:** Analyze order frequency, conversion rate, average order value and repeat rate.
+
+7. **Perform statistical testing:** Determine whether the observed experiment differences are statistically significant.
+
+8. **Build an interactive dashboard:** Present the findings through Power BI for business decision-making.
+
+9. **Provide recommendations:** Identify ways to improve night-time profitability without unnecessarily sacrificing customer growth.
+
+# 4. Dataset Description
+
+The project uses multiple datasets representing different parts of the food delivery business.
+
+The raw data was provided in CSV format.
+
+### Main datasets
+
+| Dataset | Records | Description |
+|---|---:|---|
+| Orders | 340,249 | Order transactions and delivery information |
+| Customers | 42,000 | Customer information |
+| Stores | 28 | Store information and operating configuration |
+| Riders | 240 | Rider information |
+| Experiment | 42,000 | Customer experiment-group assignments |
+| Cost files | Multiple | Financial and operational cost information |
+
+### Orders dataset
+
+The orders dataset contains transaction-level information, including:
+
+- Order ID
+- Customer ID
+- Store ID
+- Rider ID
+- City
+- Order timestamp
+- Order status
+- Gross merchandise value (GMV)
+- Delivery and operational information
+
+### Customers dataset
+
+Contains customer-level information used to understand customer activity and experiment assignments.
+
+### Stores dataset
+
+Contains store information, including city and night-operation configuration.
+
+### Riders dataset
+
+Contains rider information used for operational and cost analysis.
+
+### Experiment dataset
+
+Contains customer-level experiment assignments used to distinguish between:
+
+- Control Group
+- Free Delivery Group
+
+### Experiment design
+
+The experiment ran for 16 weeks across four cities.
+
+Customers were randomly assigned to one of two groups:
+
+- **Control Group:** Customers continued under the existing delivery-fee structure.
+- **Free Delivery Group:** Customers received free delivery during the experiment.
+
+This structure allowed the business to compare customer activity and financial outcomes between the two groups.
+
+# 5. Tools and Technologies
+
+The following technologies were used throughout the project.
+
+### Python
+
+Used for:
+- Data loading and inspection.
+- Data cleaning and preprocessing.
+- Data quality checks.
+- Exploratory data analysis.
+- Statistical analysis.
+- Data transformation.
+
+### Pandas
+
+Used for handling structured datasets, filtering records, removing duplicates, handling missing values and performing data analysis.
+
+### NumPy
+
+Used for numerical operations and calculations.
+
+### Matplotlib and Seaborn
+
+Used for data visualization and exploratory analysis.
+
+### SQL — MySQL
+
+Used for:
+- Storing cleaned datasets.
+- Querying business data.
+- Joining multiple tables.
+- Aggregating financial and operational metrics.
+- Performing city-wise and time-based analysis.
+- Validating analytical results.
+
+### Power BI
+
+Used for:
+- Creating interactive dashboards.
+- Building DAX measures.
+- Presenting financial KPIs.
+- Comparing operational performance.
+- Visualizing experiment results.
+
+### Statistical Methods
+
+Mann-Whitney U testing and rank-biserial effect size were used to evaluate differences in customer-level outcomes.
+
+# 6. Data Cleaning and Preprocessing
+
+Data cleaning was an important part of the project because the raw datasets contained duplicate records, inconsistent city names, missing values and timestamp inconsistencies.
+
+The following steps were performed.
+
+### 6.1 Initial Data Inspection
+
+All raw CSV files were loaded using Pandas.
+
+The datasets were inspected to understand:
+
+- Number of rows and columns.
+- Data types.
+- Missing values.
+- Duplicate records.
+- Unique identifiers.
+- Data consistency.
+
+### 6.2 Duplicate Removal
+
+The original orders dataset contained:
+
+- 3,702 duplicated order IDs.
+- 1,133 exact duplicate records.
+
+Duplicate records were identified and removed to prevent incorrect order counts and financial calculations.
+
+After deduplication, the dataset contained 336,547 records.
+
+### 6.3 Test Order Removal
+
+The dataset contained 900 test orders.
+
+These orders were excluded from the main business analysis because they did not represent genuine customer transactions.
+
+The final analysis dataset contained:
+
+**335,647 orders.**
+
+### 6.4 City Standardization
+
+The raw dataset contained 13 different city labels, including inconsistent city representations.
+
+The city information was standardized using the store master dataset.
+
+The final analysis covered four cities:
+
+- Bengaluru
+- Gurugram
+- Hyderabad
+- Mumbai
+
+### 6.5 Timestamp Standardization
+
+The project involved timestamps from different sources.
+
+Some timestamps were stored in UTC, while others were interpreted as IST.
+
+The timestamps were normalized to Indian Standard Time (IST) to ensure consistent time-based analysis.
+
+This was particularly important because the project focused on night-time orders.
+
+### 6.6 Night-Time Classification
+
+Orders were classified based on their IST order timestamp.
+
+- Night: 00:00 to 03:59.
+- Day: All remaining hours.
+
+This classification allowed the business to compare daytime and night-time performance.
+
+### 6.7 Refund Handling
+
+Refund transactions were identified and analyzed separately.
+
+Refund orders contained negative GMV values, which were retained to ensure that financial calculations reflected the impact of refunds.
+
+### 6.8 Final Cleaned Datasets
+
+The following cleaned datasets were generated:
+
+| File | Records | Purpose |
+|---|---:|---|
+| orders_cleaned_all.csv | 336,547 | Deduplicated orders |
+| orders_analysis.csv | 335,647 | Final business analysis dataset |
+| delivered_orders.csv | 316,981 | Delivered-order analysis |
+| refund_orders.csv | 10,005 | Refund analysis |
+
+The final datasets were used for SQL analysis, Python analysis and Power BI reporting.
+
+# 7. SQL Analysis
+
+MySQL was used to perform structured business analysis on the cleaned datasets.
+
+The cleaned data was loaded into MySQL, and relationships between orders, customers, stores and riders were used to support analytical queries.
+
+### Key areas of SQL analysis
+
+**7.1 Order Volume Analysis**
+
+Calculated total orders and compared order volumes between daytime and night-time operations.
+
+**7.2 City-wise Analysis**
+
+Compared night-time order volumes across Bengaluru, Gurugram, Hyderabad and Mumbai.
+
+**7.3 Revenue Analysis**
+
+Calculated net revenue and evaluated the financial performance of night-time operations.
+
+**7.4 Operational Cost Analysis**
+
+Analyzed:
+- Rider costs.
+- Packaging costs.
+- Night store operating costs.
+
+**7.5 Contribution Margin Analysis**
+
+Contribution margin was calculated using:
+
+Contribution Margin = Net Revenue − Rider Cost − Packaging Cost − Store Cost
+
+**7.6 Customer Analysis**
+
+Analyzed repeat customer activity, average order value and customer-level experiment performance.
+
+**7.7 Experiment Group Comparison**
+
+Compared order volume and contribution margin between the control and free delivery groups.
+
+SQL aggregation and joins helped validate the business metrics before they were presented in Power BI.
+
+# 8. Python Analysis
+
+Python was used for exploratory data analysis, data validation and statistical evaluation.
+
+### 8.1 Exploratory Data Analysis
+
+The cleaned datasets were analyzed to understand:
+
+- Order distribution.
+- Customer activity.
+- City-wise demand.
+- Order status distribution.
+- Revenue patterns.
+- Operational costs.
+
+### 8.2 Order Status Analysis
+
+The original dataset contained three major order statuses:
+
+- Delivered: 321,328
+- Refunded: 10,128
+- Cancelled: 8,793
+
+These values describe the original raw dataset before the final cleaning and exclusion of test orders.
+
+### 8.3 Night-Time Demand Analysis
+
+Orders were filtered using IST timestamps to understand demand between midnight and 4:00 AM.
+
+Hourly analysis was performed to identify variations in order volume and operational performance.
+
+### 8.4 Financial Analysis
+
+Python was used to analyze the components of contribution margin, including revenue, rider cost, packaging cost and store operating cost.
+
+### 8.5 Statistical Analysis
+
+Statistical analysis was performed to evaluate whether customer-level differences between the control and free delivery groups were meaningful.
+
+The Mann-Whitney U test was used to compare the distributions of customer-level outcomes.
+
+The rank-biserial effect size was also calculated to understand the magnitude and direction of the difference.
+
+# 9. Experiment Analysis
+
+The experiment evaluated whether offering free delivery during night hours improved customer activity and business performance.
+
+### 9.1 Experiment Groups
+
+The experiment consisted of two groups:
+
+| Group | Customers |
+|---|---:|
+| Control | 20,902 |
+| Free Delivery | 21,098 |
+
+The customers were assigned to their respective groups as part of the experiment design.
+
+### 9.2 Night-Time Order Comparison
+
+| Metric | Control | Free Delivery |
+|---|---:|---:|
+| Night Orders | 13,589 | 15,754 |
+| Contribution Margin | −₹1,12,991.48 | −₹5,18,521.94 |
+
+The free delivery group generated more night-time orders than the control group.
+
+### 9.3 Order Frequency Lift
+
+The free delivery group showed an order frequency lift of:
+
+**+14.85%**
+
+This indicates higher customer ordering activity in the free delivery group.
+
+### 9.4 Conversion Rate Lift
+
+The conversion rate lift was:
+
+**+0.35 percentage points**
+
+This represents a small increase in conversion rate for the free delivery group.
+
+### 9.5 Contribution Margin Comparison
+
+The free delivery group generated a substantially more negative contribution margin.
+
+The difference in contribution margin per customer was:
+
+**−₹19.17**
+
+This indicates that the additional customer activity came with a financial cost.
+
+### 9.6 Statistical Significance Testing
+
+The Mann-Whitney U test produced the following results:
+
+| Statistical Metric | Result |
+|---|---:|
+| U Statistic | 219,752,659.0 |
+| P-value | 0.546675 |
+| Rank-biserial effect size | 0.0034 |
+
+The p-value was greater than the commonly used 0.05 significance threshold.
+
+Therefore, the experiment did not provide statistically significant evidence of a difference in the tested customer-level outcome distributions.
+
+The effect size was also very small.
+
+### 9.7 Experiment Conclusion
+
+The free delivery group generated more night-time orders and showed higher order frequency.
+
+However, the improvement in customer activity did not translate into better contribution margin.
+
+The financial results indicate that the free delivery strategy, in its tested form, was not financially attractive.
+
+The statistical results also do not establish a significant difference in the tested customer-level outcome distributions.
+
+# 10. Power BI Dashboard
+
+Power BI was used to create an interactive four-page dashboard to communicate the project's findings.
+
+The dashboard was designed to help business stakeholders understand overall performance, operational efficiency, profitability and experiment results.
+
+### Page 1: Executive Overview
+
+This page provides a high-level summary of the business.
+
+Key KPIs include:
+
+- Delivered Orders
+- Night Orders
+- Night Order Share
+- Night Contribution Margin
+- Night CM per Order
+- Night Repeat Rate
+- Night Average Order Value
+- Night On-Time Percentage
+
+Visualizations include city-wise night orders, city-wise contribution margin and Day vs Night contribution margin per order.
+
+Interactive slicers allow users to filter the report by city, date and hour band.
+
+### Page 2: Night Operations
+
+This page focuses on late-night operational performance.
+
+Key metrics include:
+
+- Night Orders
+- Night On-Time Percentage
+- Night Refund Rate
+- Night Average Order Value
+- Night Repeat Rate
+- Night Contribution Margin
+- Night CM per Order
+- Night Rider Cost
+- Night Packaging Cost
+- Night Store Cost
+
+Hourly charts help analyze order distribution, on-time performance and rider costs.
+
+### Page 3: Unit Economics and Profitability
+
+This page focuses on the financial performance of daytime and night-time operations.
+
+Key metrics include:
+
+- Night Net Revenue
+- Night Rider Cost
+- Night Packaging Cost
+- Night Store Cost
+- Night Contribution Margin
+- Night CM per Order
+- Day Net Revenue
+- Day Contribution Margin
+- Day CM per Order
+- Day Rider Cost
+- Day Packaging Cost
+- Day Orders
+
+City-wise contribution margin and contribution margin per order are used to identify differences in profitability across the four cities.
+
+### Page 4: Experiment Analysis
+
+This page compares the control and free delivery groups.
+
+It presents:
+
+- Control and Free Delivery customer counts.
+- Night-time order volumes.
+- Order frequency lift.
+- Conversion rate lift.
+- Average order value comparison.
+- Contribution margin comparison.
+- Statistical significance results.
+- Experiment conclusions.
+
+The dashboard allows stakeholders to understand the trade-off between customer activity and financial performance.
+
+# 11. Key Findings
+
+The analysis produced the following major findings.
+
+### 11.1 Overall Night-Time Performance
+
+| Metric | Result |
+|---|---:|
+| Night Orders | 29,343 |
+| Night Order Share | 16.89% |
+| Night Net Revenue | ₹33,36,581.57 |
+| Night Contribution Margin | −₹6,31,513.43 |
+| Night CM per Order | −₹21.52 |
+| Night AOV | ₹475.08 |
+| Night Repeat Rate | 85.72% |
+| Night On-Time Percentage | 80.31% |
+| Night Refund Rate | 2.72% |
+
+Night-time operations generated meaningful customer activity but had a negative overall contribution margin.
+
+### 11.2 Day vs Night Profitability
+
+| Metric | Day | Night |
+|---|---:|---:|
+| Net Revenue | ₹2,00,67,264.76 | ₹33,36,581.57 |
+| Contribution Margin | ₹1,40,30,313.76 | −₹6,31,513.43 |
+| CM per Order | ₹97.17 | −₹21.52 |
+
+Daytime operations generated positive contribution margin, whereas night-time operations operated at a loss.
+
+### 11.3 City-wise Night Profitability
+
+| City | Night Contribution Margin | CM per Order |
+|---|---:|---:|
+| Bengaluru | −₹17,815.72 | −₹1.77 |
+| Gurugram | −₹2,65,379.95 | −₹50.65 |
+| Hyderabad | −₹2,63,896.17 | −₹52.14 |
+| Mumbai | −₹84,421.58 | −₹9.41 |
+
+Bengaluru had the least negative contribution margin per order.
+
+Gurugram and Hyderabad showed the highest negative contribution margin per order, indicating that their night-time unit economics require attention.
+
+### 11.4 Experiment Findings
+
+- Free delivery generated 15,754 night orders compared with 13,589 in the control group.
+- Order frequency lift was +14.85%.
+- Conversion rate lift was +0.35 percentage points.
+- Contribution margin was more negative in the free delivery group.
+- The difference in contribution margin per customer was −₹19.17.
+- The Mann-Whitney U test did not show a statistically significant difference in the tested customer-level outcome distributions.
+
+### 11.5 Overall Business Insight
+
+The central finding is that higher order volume does not automatically result in higher profitability.
+
+Night-time operations require a balance between customer demand, delivery incentives, rider costs, packaging costs and store operating expenses.
+
+# 12. Business Recommendations
+
+Based on the analysis, the following recommendations can be considered.
+
+### 12.1 Re-evaluate Free Delivery
+
+Avoid implementing unrestricted free delivery across all night-time orders based only on increased order volume.
+
+Further controlled testing should evaluate alternative delivery-fee structures.
+
+### 12.2 Focus on City-Level Profitability
+
+Gurugram and Hyderabad require particular attention because they showed the most negative night-time contribution margin per order.
+
+Management should investigate city-specific rider costs, demand patterns and store operating expenses.
+
+### 12.3 Optimize Rider Allocation
+
+Analyze hourly order demand and rider utilization to improve operational efficiency.
+
+Better rider scheduling may help reduce unnecessary operating costs.
+
+### 12.4 Improve Night-Time Store Efficiency
+
+Review the number of stores operating during night hours.
+
+Store operating schedules should be aligned with demand so that fixed operating costs are supported by sufficient order volume.
+
+### 12.5 Test Targeted Promotions
+
+Instead of offering free delivery to all eligible customers, consider testing:
+
+- Minimum order value conditions.
+- Limited-time promotional offers.
+- Customer-specific incentives.
+- City-specific delivery fee experiments.
+
+Any new promotion should be evaluated using contribution margin rather than order volume alone.
+
+### 12.6 Monitor Profitability Metrics
+
+Management should regularly monitor:
+
+- Contribution margin per order.
+- Net revenue.
+- Rider cost per order.
+- Packaging cost per order.
+- Store cost per order.
+- Refund rate.
+- On-time delivery percentage.
+
+### 12.7 Continue Controlled Experiments
+
+Future experiments should use clearly defined success metrics, adequate sample sizes and statistical evaluation.
+
+This will help the business distinguish genuine improvements from random variation.
+
+# 13. Limitations and Future Scope
+
+### 13.1 Project Limitations
+
+**1. Limited Time Period**
+
+The analysis covers a 16-week experiment. The findings may not represent seasonal or long-term business behavior.
+
+**2. Limited Geographic Coverage**
+
+The project covers only four cities. Results may differ in other locations.
+
+**3. Experiment Outcome**
+
+The statistical test did not establish a significant difference in the tested customer-level outcome distributions. Therefore, the observed customer activity differences should not be treated as conclusive evidence of a causal improvement.
+
+**4. Cost Assumptions**
+
+Certain cost calculations use the supplied cost configuration, including the night store cost assumption of ₹2,300 per night-enabled store per night. Changes in actual operating costs could affect profitability.
+
+**5. Data Quality**
+
+The original data contained duplicate records, inconsistent city labels, timestamp differences and missing values. Data cleaning and standardization were required before analysis.
+
+**6. Descriptive and Historical Analysis**
+
+The project primarily analyzes historical data. It does not currently include a production forecasting or real-time decision-making system.
+
+### 13.2 Future Scope
+
+The project can be extended in several ways.
+
+**1. Demand Forecasting**
+
+Develop machine learning models to forecast night-time order demand by city and hour.
+
+**2. Profitability Prediction**
+
+Build predictive models to estimate contribution margin for different operating conditions.
+
+**3. Rider Demand Forecasting**
+
+Predict rider requirements based on historical order patterns and expected demand.
+
+**4. Promotion Optimization**
+
+Develop analytical models to identify which customer segments are most likely to respond profitably to promotional offers.
+
+**5. Real-Time Dashboard**
+
+Integrate live operational data into Power BI or another monitoring platform to track night-time performance.
+
+**6. Advanced Experimentation**
+
+Run additional controlled experiments with larger samples and alternative promotion strategies.
+
+**7. Automated Reporting**
+
+Automate data extraction, transformation, metric calculation and dashboard refreshes to reduce manual work.
+
+---
+
+# Final Project Conclusion
+
+Zippto Night Owl Analytics demonstrates an end-to-end business analytics workflow, starting from raw data inspection and cleaning to SQL-based analysis, Python exploration, statistical testing and interactive Power BI reporting.
+
+The project highlights an important business principle: increasing customer activity and order volume does not necessarily improve profitability.
+
+Although the free delivery group generated higher night-time order volume and order frequency, its contribution margin was more negative than that of the control group.
+
+The analysis also identified significant differences in profitability across cities and between daytime and night-time operations.
+
+The final dashboard provides a consolidated view of business performance and helps management identify areas that require operational and financial improvement.
+
+Overall, this project demonstrates the practical application of Python, SQL, statistics and Power BI to solve a real-world business analytics problem and support data-driven decision-making.
+
+**End of Project Documentation**
