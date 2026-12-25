@@ -126,13 +126,19 @@ FROM orders_raw;
 SELECT COUNT(*) AS utc_rows FROM orders_raw WHERE created_at LIKE '%Z';
 
 -- Q12. Night orders per assigned user and lift. Answer: free 0.7467 | control 0.6501 | +14.85%
-WITH g AS (
-    SELECT e.experiment_group, COUNT(DISTINCT e.customer_id) AS users, COUNT(o.order_id) AS night_orders
+WITH night_orders AS (
+    SELECT customer_id, COUNT(*) AS orders_placed
+    FROM orders
+    WHERE status = 'DELIVERED' AND is_test = 0
+      AND created_at_ist >= '2026-09-28' AND HOUR(created_at_ist) < 4
+    GROUP BY customer_id
+),
+g AS (
+    SELECT e.experiment_group, 1e0 * SUM(COALESCE(n.orders_placed, 0)) / COUNT(*) AS per_user  -- 1e0 keeps full precision
     FROM experiment_assignment e
-    LEFT JOIN orders o ON o.customer_id = e.customer_id AND o.status = 'DELIVERED' AND o.is_test = 0
-         AND o.created_at_ist >= '2026-09-28' AND HOUR(o.created_at_ist) < 4
+    LEFT JOIN night_orders n ON n.customer_id = e.customer_id
     GROUP BY e.experiment_group
 )
-SELECT f.night_orders / f.users AS free_delivery, c.night_orders / c.users AS control,
-       ROUND(100 * ((f.night_orders / f.users) / (c.night_orders / c.users) - 1), 2) AS lift_pct
+SELECT ROUND(f.per_user, 4) AS free_delivery, ROUND(c.per_user, 4) AS control,
+       ROUND(100 * (f.per_user / c.per_user - 1), 2) AS lift_pct
 FROM g f JOIN g c ON f.experiment_group = 'free_delivery' AND c.experiment_group = 'control';
