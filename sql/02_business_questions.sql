@@ -1,6 +1,7 @@
 -- =========================================================
 -- ZIPPTO NIGHT OWL ANALYTICS
 -- M3: BUSINESS QUESTIONS AND SQL ANALYSIS
+-- Short answers to all 12 questions: 03_answer_table.sql
 -- =========================================================
 
 USE zippto_analytics;
@@ -17,19 +18,22 @@ WHERE status = 'DELIVERED'
 
 -- Business Question 2:
 -- What is the net GMV by city since launch?
+-- Net GMV = delivered GMV minus refunds. Each refund row (<order_id>-R) is linked
+-- to the order it reverses, so it counts in the period of that order.
 
 SELECT
-    city,
-    SUM(gmv) AS net_gmv,
-    COUNT(CASE WHEN status = 'DELIVERED' THEN 1 END)
-        AS delivered_orders,
-    COUNT(CASE WHEN status = 'REFUNDED' THEN 1 END)
-        AS refund_records
-FROM orders
-WHERE created_at_ist >= '2026-09-28 00:00:00'
-  AND status IN ('DELIVERED', 'REFUNDED')
-  AND is_test = 0
-GROUP BY city
+    o.city,
+    ROUND(SUM(o.gmv) + SUM(COALESCE(r.gmv, 0)), 2) AS net_gmv,
+    COUNT(*) AS delivered_orders,
+    COUNT(r.order_id) AS refund_records
+FROM orders o
+LEFT JOIN orders r
+    ON r.order_id = CONCAT(o.order_id, '-R')
+   AND r.status = 'REFUNDED'
+WHERE o.created_at_ist >= '2026-09-28 00:00:00'
+  AND o.status = 'DELIVERED'
+  AND o.is_test = 0
+GROUP BY o.city
 ORDER BY net_gmv DESC;
 
 -- Business Question 3:
@@ -121,7 +125,7 @@ WITH RECURSIVE dates AS (
 
     SELECT order_date + INTERVAL 1 DAY
     FROM dates
-    WHERE order_date < '2026-11-23'
+    WHERE order_date < '2026-11-22'  -- last night of data: 56 nights
 ),
 
 night_order_counts AS (
@@ -277,7 +281,7 @@ WITH RECURSIVE dates AS (
 
     SELECT order_date + INTERVAL 1 DAY
     FROM dates
-    WHERE order_date < '2026-11-23'
+    WHERE order_date < '2026-11-22'  -- last night of data: 56 nights
 ),
 
 -- Count night orders for each store on each date
@@ -516,6 +520,8 @@ ORDER BY d.hour_band;
 -- Additional repeated order-ID rows removed: 2,569
 -- Total duplicate rows removed: 3,702
 
+-- The query that counts them on the raw table is Q10 in 03_answer_table.sql.
+
 -- Final validation: no duplicate order IDs remain.
 
 SELECT
@@ -524,7 +530,14 @@ SELECT
     COUNT(*) - COUNT(DISTINCT order_id) AS duplicate_order_ids_remaining
 FROM orders;
 
--- Q11: Count records originating from the UTC-stamped legacy_pos system
+-- Q11: How many raw rows have timestamps stamped in UTC?
+
+-- UTC rows end in Z, and all of them come from legacy_pos.
+-- The question asks about raw rows, so the answer comes from the
+-- raw file, before duplicates and test orders are removed: 102,224.
+-- The query on the raw table is Q11 in 03_answer_table.sql.
+
+-- Check on the cleaned table: 100,886 of those rows remain after cleaning.
 
 SELECT
     source_system,
@@ -600,7 +613,7 @@ WITH customer_night_orders AS (
 group_averages AS (
     SELECT
         e.experiment_group,
-        AVG(COALESCE(n.night_orders, 0)) AS avg_night_orders
+        AVG(COALESCE(n.night_orders, 0) * 1e0) AS avg_night_orders  -- 1e0 keeps full precision
     FROM experiment_assignment e
     LEFT JOIN customer_night_orders n
         ON e.customer_id = n.customer_id

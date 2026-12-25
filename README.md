@@ -1,14 +1,29 @@
 # Zippto – Night Owl Analytics
 
-An end-to-end data analytics project evaluating the business performance, operational efficiency, and financial viability of a late-night food delivery experiment.
+An end-to-end data analytics project evaluating the business performance, operational efficiency, and financial viability of a late-night delivery experiment at Zippto, a 10-minute grocery app.
+
+- **Live dashboard:** [zippto-night-owl-ajay.streamlit.app](https://zippto-night-owl-ajay.streamlit.app)
+- **Report and CFO memo:** [Documentation/Zippto_Night_Owl_Report.pdf](Documentation/Zippto_Night_Owl_Report.pdf)
+- **Answers to the 12 questions:** [sql/03_answer_table.sql](sql/03_answer_table.sql)
+
+| Part of the brief | Where to find it |
+|---|---|
+| Data quality | Report, section 1, and `notebooks/02_data_quality_audit.ipynb` |
+| Unit economics | Report, section 2, and `notebooks/03_unit_economics.ipynb` |
+| 12 questions | Report, section 3, and `sql/03_answer_table.sql` |
+| Experiment readout | Report, section 4, and `notebooks/04_experiment_analysis.ipynb` |
+| Dashboard | Live link above, and `dashboard/app.py` |
+| CFO memo | Report, page 1 |
+| AI judgment | Report, section 6 |
+| Bonus analysis | Report, section 7 |
 
 ## 1. Project Overview
 
-Zippto operates a late-night food delivery service between **12:00 AM and 4:00 AM IST** across four cities.
+Zippto is a 10-minute grocery app. It launched delivery between **12:00 AM and 4:00 AM IST** in four cities on 28 September 2026.
 
-This project analyzes a 16-week experiment to understand whether offering free delivery can increase customer activity while maintaining sustainable contribution margins.
+This project uses 16 weeks of orders, including an 8-week experiment, to understand whether offering free delivery can increase customer activity while maintaining sustainable contribution margins.
 
-The analysis combines Python, SQL, statistical testing, and Power BI to transform raw operational data into actionable business insights.
+The analysis combines Python, SQL, statistical testing, Streamlit, and Power BI to transform raw operational data into actionable business insights.
 
 ## 2. Business Problem
 
@@ -30,7 +45,7 @@ The key business challenge was to determine whether increased order activity cou
 - Compare free-delivery and control groups.
 - Perform statistical hypothesis testing.
 - Identify city-level operational differences.
-- Build an interactive Power BI dashboard.
+- Build a live interactive dashboard.
 - Provide data-driven business recommendations.
 
 ## 4. Dataset Description
@@ -46,7 +61,8 @@ The project uses multiple datasets containing:
 - Business cost assumptions
 
 **Experiment details:**
-- Duration: 16 weeks
+- Data: 16 weeks (3 August to 22 November 2026)
+- Experiment: 8 weeks, 56 nights (28 September to 22 November 2026)
 - Operating window: 12:00 AM–4:00 AM IST
 - Cities: Bengaluru, Gurugram, Hyderabad, and Mumbai
 - Treatment group: Free delivery
@@ -64,7 +80,8 @@ The project uses multiple datasets containing:
 | SciPy | Statistical hypothesis testing |
 | MySQL | Data storage and SQL analysis |
 | SQL | Business queries and data analysis |
-| Power BI | Interactive dashboards |
+| Streamlit and Plotly | Live interactive dashboard |
+| Power BI | Desktop dashboard |
 | Jupyter Notebook | Exploratory analysis |
 | Git & GitHub | Version control |
 
@@ -78,7 +95,7 @@ The project uses multiple datasets containing:
 6. Unit economics analysis
 7. Experiment analysis
 8. Statistical hypothesis testing
-9. Power BI dashboard development
+9. Power BI and live dashboard development
 10. Business recommendations and documentation
 
 ## 7. Key Business Findings
@@ -120,22 +137,22 @@ Bengaluru and Mumbai performed relatively better than Gurugram and Hyderabad in 
 | Order frequency lift | +14.85% |
 | Conversion lift | +0.35 percentage points |
 | Contribution margin difference per customer | -₹19.17 |
-| Mann–Whitney U p-value | 0.5467 |
+| Order frequency, Welch's t-test p-value | 1.66 × 10⁻¹⁰ |
+| Conversion, two-proportion z-test p-value | 0.377 |
 
-The free-delivery group generated higher order activity, but the statistical test did not establish a significant difference in order frequency.
+The free-delivery group ordered significantly more often, but conversion did not change significantly. The lift faded from 36.6% in week 1 to zero in week 8.
 
-The treatment group also experienced weaker contribution margin performance.
+The offer cost ₹12.48 of margin per customer before store costs, so the extra orders did not pay for the lost fees.
 
 ## 8. Statistical Analysis
 
-The project uses the Mann–Whitney U test to compare customer-level night order frequency between the treatment and control groups.
-
-- Null hypothesis (H₀): There is no difference in customer-level order frequency between the groups.
-- Alternative hypothesis (H₁): There is a difference in customer-level order frequency between the groups.
-- Significance level: 0.05
-- p-value: 0.5467
-
-Since the p-value is greater than 0.05, the analysis does not reject the null hypothesis.
+| Question | Test | p-value | Result (5% level) |
+|---|---|---:|---|
+| Were the groups alike before launch (orders per customer)? | Mann–Whitney U | 0.5467 | No significant difference |
+| Did night orders per customer change? | Welch's t-test | 1.66 × 10⁻¹⁰ | Significant increase |
+| Did conversion change? | Two-proportion z-test | 0.3773 | Not significant |
+| Did average order value change? | Welch's t-test | 0.7072 | Not significant |
+| Did margin per customer change? | Welch's t-test | 4.88 × 10⁻¹⁷⁴ | Significant decrease |
 
 ## 9. Power BI Dashboard
 
@@ -150,8 +167,13 @@ The interactive Power BI report contains four pages:
 
 Open the Power BI report PDF in the `PowerBI` folder to view the exported dashboard.
 
-- Power BI file: `PowerBI/Zippto_Night_Owl_Analytics.pbix`
-- PDF report: `PowerBI/Zippto_Night_Owl_Analytics.pdf`
+- Power BI file: [PowerBI/Zippto_Night_Owl_Analytics.pbix](PowerBI/Zippto_Night_Owl_Analytics.pbix) (open it in Power BI Desktop)
+- PDF report: [PowerBI/Zippto_Night_Owl_Analytics.pdf](PowerBI/Zippto_Night_Owl_Analytics.pdf)
+
+**Known limits of the Power BI version.** The live dashboard replaces it for final figures.
+
+- The city margin chart on page 1 charges each city the night store cost of all four cities, so the losses look too large. The city table in section 7 has the correct figures.
+- "Delivered Orders" on page 1 counts from 28 August, and "Day Orders" covers all 16 weeks. The other figures start at the launch.
 
 ## 10. Project Structure
 
@@ -170,18 +192,29 @@ zippto-night-owl-analytics/
 │
 ├── sql/
 │   ├── 01_database_setup.sql
-│   └── 02_business_questions.sql
+│   ├── 02_business_questions.sql
+│   └── 03_answer_table.sql
 │
 ├── Documentation/
-│   └── Project_Explanation.docx
+│   ├── Project_Explanation.docx
+│   ├── Zippto_Night_Owl_Report.docx
+│   └── Zippto_Night_Owl_Report.pdf
 │
 ├── PowerBI/
 │   ├── Zippto_Night_Owl_Analytics.pbix
 │   └── Zippto_Night_Owl_Analytics.pdf
 │
+├── .streamlit/config.toml
+├── dashboard/
+│   ├── app.py
+│   ├── requirements.txt
+│   └── data/
+│
 ├── src/
-├── tests/
+│   └── rebuild.py
+│
 ├── .gitignore
+├── requirements.txt
 └── README.md
 ```
 
@@ -189,11 +222,11 @@ zippto-night-owl-analytics/
 
 Based on the analysis:
 
-- Avoid introducing unrestricted free delivery across all night operations.
+- Stop free night delivery and charge the normal ₹25 fee.
+- Keep nights in Bengaluru and Mumbai. Pause them in Gurugram and Hyderabad.
 - Investigate the high negative contribution margins in Gurugram and Hyderabad.
 - Improve on-time delivery performance.
 - Review rider and store operating costs.
-- Consider targeted promotions rather than universal free delivery.
 - Monitor contribution margin alongside order growth.
 - Run further experiments before making large-scale pricing decisions.
 
@@ -201,11 +234,10 @@ Based on the analysis:
 
 Potential future improvements include:
 
-- Demand forecasting for late-night orders.
 - Customer segmentation and retention analysis.
 - Delivery-time prediction.
 - Rider allocation optimization.
-- City-level profitability forecasting.
+- City-level demand forecasting.
 - Automated reporting pipelines.
 - Deployment of analytical models through APIs.
 
@@ -216,19 +248,8 @@ Potential future improvements include:
 3. Review the SQL scripts.
 4. Open the Power BI PDF for a quick overview.
 5. Open the `.pbix` file in Power BI Desktop to interact with the dashboard.
-
-## Power BI Dashboard
-
-The project includes four dashboard pages:
-1. Executive Overview
-2. Night Operations
-3. Unit Economics
-4. Experiment Analysis
-
-- [View Dashboard Report (PDF)](PowerBI/Zippto_Night_Owl_Analytics.pdf)
-- [Download Interactive Dashboard (PBIX)](PowerBI/Zippto_Night_Owl_Analytics.pbix)
-
-**Note:** Download the PBIX file and open it using Power BI Desktop to interact with the dashboard.
+6. To run the live dashboard yourself: `pip install -r dashboard/requirements.txt`, then `streamlit run dashboard/app.py`.
+7. To rebuild every answer from the raw data: unzip the dataset into `data/raw`, then run `python src/rebuild.py`.
 
 ---
 
@@ -242,4 +263,4 @@ Project Repository: [Zippto Night Owl Analytics](https://github.com/Ajay-Kumar-D
 
 ---
 
-*This project was developed as a practical end-to-end data analytics case study using Python, SQL, statistical analysis, and Power BI.*
+*This project was developed as a practical end-to-end data analytics case study using Python, SQL, statistical analysis, Streamlit, and Power BI.*
