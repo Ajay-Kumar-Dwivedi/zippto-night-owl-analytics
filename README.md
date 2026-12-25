@@ -216,8 +216,20 @@ Potential future improvements include:
 3. Review the SQL scripts.
 4. Open the Power BI PDF for a quick overview.
 5. Open the `.pbix` file in Power BI Desktop to interact with the dashboard.
-[View Complete Power BI Dashboard (PDF)](PowerBI/Zippto_Night_Owl_Analytics.pdf)
-[Download Interactive Power BI Dashboard (.pbix)](PowerBI/Zippto_Night_Owl_Analytics.pbix)
+
+## Power BI Dashboard
+
+The project includes four dashboard pages:
+1. Executive Overview
+2. Night Operations
+3. Unit Economics
+4. Experiment Analysis
+
+- [View Dashboard Report (PDF)](PowerBI/Zippto_Night_Owl_Analytics.pdf)
+- [Download Interactive Dashboard (PBIX)](PowerBI/Zippto_Night_Owl_Analytics.pbix)
+
+**Note:** Download the PBIX file and open it using Power BI Desktop to interact with the dashboard.
+
 ---
 
 ## Author
